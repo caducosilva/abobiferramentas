@@ -132,30 +132,6 @@ export default function App() {
     }
   });
 
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('abobi_theme');
-      if (saved === 'dark' || saved === 'light') return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-      localStorage.setItem('abobi_theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      localStorage.setItem('abobi_theme', 'light');
-    }
-  }, [darkMode]);
-
-  const toggleDarkMode = () => {
-    setDarkMode((prev) => !prev);
-  };
-
   const getToolFromPath = (pathname: string): string | null => {
     const path = pathname.replace(/\/$/, '') || '/';
     if (path === '/') return null;
@@ -302,8 +278,6 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       <Navbar
-        darkMode={darkMode}
-        onToggleDarkMode={toggleDarkMode}
         onOpenScratchpad={() => setIsScratchpadOpen(true)}
         onOpenPwaModal={() => setIsPwaModalOpen(true)}
         activeCategory={activeCategory}

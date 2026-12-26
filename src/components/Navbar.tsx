@@ -1,9 +1,7 @@
-import { Sun, Moon, Star, Notebook, Smartphone } from 'lucide-react';
+import { Star, Notebook, Smartphone } from 'lucide-react';
 import { ToolCategory } from '../types';
 
 interface NavbarProps {
-  darkMode: boolean;
-  onToggleDarkMode: () => void;
   onOpenScratchpad: () => void;
   onOpenPwaModal: () => void;
   activeCategory: ToolCategory;
@@ -16,8 +14,6 @@ interface NavbarProps {
 }
 
 export function Navbar({
-  darkMode,
-  onToggleDarkMode,
   onOpenScratchpad,
   onOpenPwaModal,
   onSelectCategory,
@@ -43,7 +39,7 @@ export function Navbar({
         </button>
 
         {/* Category Quick Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-500 dark:text-slate-400">
+        <nav className="hidden xl:flex items-center gap-6 whitespace-nowrap text-sm font-medium text-slate-500 dark:text-slate-400">
           <button
             onClick={() => onSelectCategory('desenvolvimento')}
             className="hover:text-slate-900 dark:hover:text-slate-100 transition cursor-pointer"
@@ -54,7 +50,7 @@ export function Navbar({
             onClick={() => onSelectCategory('transportes')}
             className="hover:text-slate-900 dark:hover:text-slate-100 transition cursor-pointer"
           >
-            Ônibus & Horários
+            Ônibus
           </button>
           <button
             onClick={() => onSelectCategory('geradores')}
@@ -78,7 +74,7 @@ export function Navbar({
             onClick={() => onSelectCategory('texto')}
             className="hover:text-slate-900 dark:hover:text-slate-100 transition cursor-pointer"
           >
-            Texto & Diff
+            Textos
           </button>
         </nav>
 
@@ -116,21 +112,11 @@ export function Navbar({
           {/* PWA Install Button */}
           <button
             onClick={onOpenPwaModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm hover:opacity-90 transition cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm hover:opacity-90 transition cursor-pointer"
             title="Instalar App no Celular ou PC (PWA)"
           >
             <Smartphone className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Instalar App</span>
-          </button>
-
-          {/* Dark Mode Toggle */}
-          <button
-            onClick={onToggleDarkMode}
-            className="p-2 rounded-full bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-amber-400 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer"
-            title={darkMode ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
-            aria-label="Alternar tema"
-          >
-            {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
         </div>
       </div>

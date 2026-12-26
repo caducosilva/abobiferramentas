@@ -2,6 +2,51 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: "Texto";
+  src: url("./fontes/texto.ttf");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Texto";
+  src: url("./fontes/texto_forte.ttf");
+  font-weight: 600 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Titulo";
+  src: url("./fontes/titulo.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Tema escuro único. A escala "slate" passa a usar as cores do projeto. */
+@theme {
+  --font-sans: "Texto", ui-sans-serif, system-ui, sans-serif;
+  --color-slate-950: #121014;
+  --color-slate-900: #1d1a20;
+  --color-slate-800: #2a262e;
+  --color-slate-700: #3a353f;
+  --color-slate-600: #6f6776;
+  --color-slate-500: #aba4ae;
+  --color-slate-400: #aba4ae;
+  --color-slate-300: #d6d0d4;
+  --color-slate-200: #e8e3e2;
+  --color-slate-100: #f6f2ef;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+h1,
+h2 {
+  font-family: "Titulo", "Texto", sans-serif;
+}
+
 @media print {
   body {
     background-color: #ffffff !important;
